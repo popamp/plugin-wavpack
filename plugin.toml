@@ -1,0 +1,10 @@
+id = "wavpack"
+name = "WavPack"
+version = "1.0.0"
+api = "1.1"
+kind = "decoder"
+description = "Plays WavPack (.wv) files, lossless and hybrid."
+min_popamp = "0.9.0"
+
+[decoder]
+extensions = ["wv"]
