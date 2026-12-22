@@ -3,7 +3,7 @@
 
 use crate::blocks::Blocks;
 use crate::tags;
-use popamp_plugin_api::{Stream, Tags};
+use popamp_plugin_api::{Stream, TrackMeta};
 use std::io::{self, Read, Seek, SeekFrom};
 use symphonia_codec_wavpack::{WavPackDecoder, WavPackReader};
 use symphonia_core::audio::GenericAudioBufferRef;
@@ -41,7 +41,7 @@ impl Track {
         let channels = params.channels.as_ref().map_or(0, |c| c.count());
         let length_ms = track.num_frames.map(|n| n * 1000 / u64::from(rate));
         let text = |key| tags::get(&items, key).map(String::from);
-        let tags = Tags {
+        let tags = TrackMeta {
             title: text("title"),
             artist: text("artist"),
             album: text("album"),
@@ -53,6 +53,7 @@ impl Track {
             sample_rate: Some(rate),
             channels: u16::try_from(channels).ok().filter(|&c| c > 0),
             codec: Some("WavPack".into()),
+            ..TrackMeta::default()
         };
         let stream = Stream { rate, length_ms, seekable: true, tags };
         let mut source = Box::new(reader).into_inner();

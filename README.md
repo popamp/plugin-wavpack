@@ -19,7 +19,7 @@ else.
 
 ## Install
 
-You need Popamp Plus, the build with plug-ins, 0.9.0 or newer. With any
+You need Popamp Plus, the build with plug-ins, 1.6.0 or newer. With any
 build with plug-ins (`cargo build --release --features plugins`), clone
 it into Popamp's plug-ins folder:
 
